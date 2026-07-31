@@ -78,6 +78,9 @@ size:16
 }
 
 let scale=1;
+let visible = 0;
+let explosion = false;
+let smallHeartScale = 0;
 let grow=true;
 
 function animate(){
@@ -96,16 +99,62 @@ if(scale<0.9)grow=true;
 ctx.fillStyle="#ff69b4";
 ctx.font="bold 16px Arial";
 
-particles.forEach(p=>{
+ctx.font="bold 15px Arial";
 
-ctx.fillText(
-p.text,
+for(let i=0;i<visible && i<particles.length;i++){
+
+let p=particles[i];
+
+ctx.save();
+
+ctx.translate(
 canvas.width/2+p.x*scale,
 canvas.height/2+p.y*scale
 );
 
-});
+ctx.rotate(i*0.05);
 
+ctx.fillText("I Love You Rashi",0,0);
+
+ctx.restore();
+
+}
+
+if(visible<particles.length){
+
+visible+=1;
+
+}
+else{
+
+explosion=true;
+
+}
+if(explosion){
+
+smallHeartScale+=0.02;
+
+ctx.save();
+
+ctx.translate(canvas.width/2,canvas.height/2);
+
+ctx.scale(smallHeartScale,smallHeartScale);
+
+ctx.fillStyle="#ff1493";
+
+ctx.beginPath();
+
+ctx.moveTo(0,-12);
+
+ctx.bezierCurveTo(25,-35,55,5,0,45);
+
+ctx.bezierCurveTo(-55,5,-25,-35,0,-12);
+
+ctx.fill();
+
+ctx.restore();
+
+}
 requestAnimationFrame(animate);
 
 }
